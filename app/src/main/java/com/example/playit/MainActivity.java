@@ -33,6 +33,8 @@ public class MainActivity extends AppCompatActivity {
     private ExoPlayer player;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
+    private boolean adsEnabled = true;
+
     private long liveAnchorOffsetMs = 0;
     private long liveAnchorTimeMs = 0;
 
@@ -80,12 +82,14 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        adsEnabled = getIntent().getBooleanExtra("ADS_ENABLED", true);
+
         DefaultLoadControl loadControl = new DefaultLoadControl.Builder()
                 .setBufferDurationsMs(
                         15000, // minBufferMs
                         30000, // maxBufferMs
-                        1000,  // bufferForPlaybackMs (down from 2500ms)
-                        1500   // bufferForPlaybackAfterRebufferMs (down from 5000ms)
+                        1000,  // bufferForPlaybackMs
+                        1500   // bufferForPlaybackAfterRebufferMs
                 )
                 .build();
 
@@ -99,7 +103,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        fetchNow(true);
+        fetchNow(adsEnabled);
     }
 
     @Override
@@ -133,7 +137,8 @@ public class MainActivity extends AppCompatActivity {
                     liveAnchorOffsetMs = (long) (data.offsetSeconds * 1000) + halfRttMs;
                     liveAnchorTimeMs = responseTimeMs;
 
-                    Log.d("PlayIt", "Title: " + data.item.title
+                    Log.d("PlayIt", "Ads: " + ads
+                            + " | Title: " + data.item.title
                             + " | Offset: " + data.offsetSeconds
                             + " | HalfRTT: " + halfRttMs + "ms");
 
@@ -169,7 +174,7 @@ public class MainActivity extends AppCompatActivity {
         }
         long delayMs = Math.max(500, (long) (remainingSeconds * 1000) - halfRttMs + 200);
         Log.d("PlayIt", "Next switch in " + (delayMs / 1000.0) + " seconds");
-        switchRunnable = () -> fetchNow(true);
+        switchRunnable = () -> fetchNow(adsEnabled);
         handler.postDelayed(switchRunnable, delayMs);
     }
 
