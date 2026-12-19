@@ -7,10 +7,13 @@
     android:layout_height="match_parent"
     android:background="#000000">
 
+
+
     <androidx.media3.ui.PlayerView
         android:id="@+id/playerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:keepScreenOn="true"
         app:use_controller="true" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
