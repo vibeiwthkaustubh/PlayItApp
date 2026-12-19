@@ -9,6 +9,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.media3.common.MediaItem;
+import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.ui.PlayerView;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -19,6 +22,10 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class MainActivity extends AppCompatActivity {
 
     private static final String BASE_URL = "https://fakelivetv.onrender.com/";
+    private static final String MEDIA_BASE_URL = "https://counterfeitlive.adjoetest.online";
+
+    private PlayerView playerView;
+    private ExoPlayer player;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +37,10 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        playerView = findViewById(R.id.playerView);
+        player = new ExoPlayer.Builder(this).build();
+        playerView.setPlayer(player);
 
         fetchNow(true);
     }
@@ -50,6 +61,8 @@ public class MainActivity extends AppCompatActivity {
                     Log.d("PlayIt", "Title: " + data.item.title
                             + " | URL: " + data.item.url
                             + " | Offset: " + data.offsetSeconds);
+
+                    playMedia(data.item.url, data.offsetSeconds);
                 } else {
                     Log.e("PlayIt", "Server error: " + response.code());
                 }
@@ -60,5 +73,25 @@ public class MainActivity extends AppCompatActivity {
                 Log.e("PlayIt", "Network failed: " + t.getMessage());
             }
         });
+    }
+
+    private void playMedia(String relativeUrl, double offsetSeconds) {
+        String fullUrl = MEDIA_BASE_URL + relativeUrl;
+        long startPositionMs = (long) (offsetSeconds * 1000);
+
+        MediaItem mediaItem = MediaItem.fromUri(fullUrl);
+        player.setMediaItem(mediaItem);
+        player.seekTo(startPositionMs);
+        player.prepare();
+        player.play();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (player != null) {
+            player.release();
+            player = null;
+        }
     }
 }
