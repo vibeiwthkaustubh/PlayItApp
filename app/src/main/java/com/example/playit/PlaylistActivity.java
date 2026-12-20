@@ -23,6 +23,7 @@ import java.util.List;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+import android.content.Intent;
 
 public class PlaylistActivity extends AppCompatActivity {
 
@@ -155,11 +156,10 @@ public class PlaylistActivity extends AppCompatActivity {
     }
 
     private void openOnDemandPlayer(PlaylistItem movie) {
-        // Wired to OnDemandPlayerActivity in Feature C (next step)
-        Toast.makeText(
-                this,
-                "Selected: " + movie.title + " (" + (adsEnabled ? "With Ads" : "Without Ads") + ")",
-                Toast.LENGTH_SHORT
-        ).show();
+        Intent intent = new Intent(this, OnDemandPlayerActivity.class);
+        intent.putExtra(OnDemandPlayerActivity.EXTRA_MOVIE_ID, movie.id);
+        intent.putExtra(OnDemandPlayerActivity.EXTRA_MOVIE_TITLE, movie.title);
+        intent.putExtra(OnDemandPlayerActivity.EXTRA_ADS_ENABLED, adsEnabled);
+        startActivity(intent);
     }
 }
