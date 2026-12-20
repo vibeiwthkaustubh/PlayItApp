@@ -1,10 +1,14 @@
 package com.example.playit;
 
+import android.content.pm.ActivityInfo;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,11 +16,16 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Player;
 import androidx.media3.exoplayer.DefaultLoadControl;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.ui.PlayerView;
+
+import com.google.android.material.card.MaterialCardView;
+
+import java.util.Locale;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -33,12 +42,26 @@ public class MainActivity extends AppCompatActivity {
     private ExoPlayer player;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
+    private View bottomBar;
+    private MaterialCardView badgeLive;
+    private TextView tvLiveBadge;
+    private TextView tvMovieTitle;
+    private TextView tvCountdown;
+
     private boolean adsEnabled = true;
+    private boolean isLandscape = false;
+    private boolean isCurrentAd = false;
 
     private long liveAnchorOffsetMs = 0;
     private long liveAnchorTimeMs = 0;
+    private long itemEndTimeMs = 0;
 
     private Runnable switchRunnable;
+    private final Runnable hideHudRunnable = () -> {
+        if (bottomBar != null) {
+            bottomBar.setVisibility(View.GONE);
+        }
+    };
 
     private final Runnable syncRunnable = new Runnable() {
         @Override
@@ -65,6 +88,9 @@ public class MainActivity extends AppCompatActivity {
                     player.setPlaybackSpeed(1.0f);
                 }
             }
+
+            updateCountdownText();
+
             if (player != null) {
                 handler.postDelayed(this, 1000);
             }
@@ -75,29 +101,64 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(false);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
         adsEnabled = getIntent().getBooleanExtra("ADS_ENABLED", true);
 
+        View hudOverlay = findViewById(R.id.hudOverlay);
+        int padLeft = hudOverlay.getPaddingLeft();
+        int padTop = hudOverlay.getPaddingTop();
+        int padRight = hudOverlay.getPaddingRight();
+        int padBottom = hudOverlay.getPaddingBottom();
+
+        ViewCompat.setOnApplyWindowInsetsListener(hudOverlay, (v, insets) -> {
+            Insets bars = insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
+            );
+            v.setPadding(
+                    padLeft + bars.left,
+                    padTop + bars.top,
+                    padRight + bars.right,
+                    padBottom + bars.bottom
+            );
+            return insets;
+        });
+
+        playerView = findViewById(R.id.playerView);
+        bottomBar = findViewById(R.id.bottomBar);
+        badgeLive = findViewById(R.id.badgeLive);
+        tvLiveBadge = findViewById(R.id.tvLiveBadge);
+        tvMovieTitle = findViewById(R.id.tvMovieTitle);
+        tvCountdown = findViewById(R.id.tvCountdown);
+
+        findViewById(R.id.btnFullscreen).setOnClickListener(v -> toggleFullscreen());
+
+        playerView.setOnClickListener(v -> {
+            if (bottomBar.getVisibility() == View.VISIBLE) {
+                handler.removeCallbacks(hideHudRunnable);
+                bottomBar.setVisibility(View.GONE);
+            } else {
+                showHudTemporarily();
+            }
+        });
+
         DefaultLoadControl loadControl = new DefaultLoadControl.Builder()
                 .setBufferDurationsMs(
-                        15000, // minBufferMs
-                        30000, // maxBufferMs
-                        1000,  // bufferForPlaybackMs
-                        1500   // bufferForPlaybackAfterRebufferMs
+                        15000,
+                        30000,
+                        1000,
+                        1500
                 )
                 .build();
 
-        playerView = findViewById(R.id.playerView);
         player = new ExoPlayer.Builder(this)
                 .setLoadControl(loadControl)
                 .build();
         playerView.setPlayer(player);
+
+        showHudTemporarily();
     }
 
     @Override
@@ -112,6 +173,69 @@ public class MainActivity extends AppCompatActivity {
         handler.removeCallbacksAndMessages(null);
         if (player != null) {
             player.pause();
+        }
+    }
+
+    private void toggleFullscreen() {
+        WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        controller.setSystemBarsBehavior(
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        );
+
+        isLandscape = !isLandscape;
+        if (isLandscape) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+            controller.hide(WindowInsetsCompat.Type.systemBars());
+        } else {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+            controller.show(WindowInsetsCompat.Type.systemBars());
+        }
+        showHudTemporarily();
+    }
+
+    private void showHudTemporarily() {
+        bottomBar.setVisibility(View.VISIBLE);
+        handler.removeCallbacks(hideHudRunnable);
+        handler.postDelayed(hideHudRunnable, 4000);
+    }
+
+    private void updateBroadcastHud(NowResponse data) {
+        String title = data.item.title != null ? data.item.title : "Live Feed";
+        String url = data.item.url != null ? data.item.url.toLowerCase(Locale.US) : "";
+
+        isCurrentAd = url.contains("/ads") || title.toLowerCase(Locale.US).startsWith("ad");
+        tvMovieTitle.setText(title);
+
+        if (isCurrentAd) {
+            badgeLive.setCardBackgroundColor(Color.parseColor("#D9FF00"));
+            tvLiveBadge.setTextColor(Color.parseColor("#0A0A0C"));
+            tvLiveBadge.setText("● LIVE • AD");
+        } else {
+            badgeLive.setCardBackgroundColor(Color.parseColor("#FF3B30"));
+            tvLiveBadge.setTextColor(Color.WHITE);
+            tvLiveBadge.setText("● LIVE");
+        }
+
+        updateCountdownText();
+        showHudTemporarily();
+    }
+
+    private void updateCountdownText() {
+        if (itemEndTimeMs <= 0) return;
+
+        long remainingMs = Math.max(0, itemEndTimeMs - SystemClock.elapsedRealtime());
+        long totalSeconds = remainingMs / 1000;
+        long minutes = totalSeconds / 60;
+        long seconds = totalSeconds % 60;
+        String formatted = String.format(Locale.US, "%02d:%02d", minutes, seconds);
+
+        if (isCurrentAd) {
+            tvCountdown.setText("AD ENDS IN " + formatted);
+        } else if (adsEnabled) {
+            tvCountdown.setText("NEXT AD IN " + formatted);
+        } else {
+            tvCountdown.setText("NEXT MOVIE IN " + formatted);
         }
     }
 
@@ -136,12 +260,14 @@ public class MainActivity extends AppCompatActivity {
                     NowResponse data = response.body();
                     liveAnchorOffsetMs = (long) (data.offsetSeconds * 1000) + halfRttMs;
                     liveAnchorTimeMs = responseTimeMs;
+                    itemEndTimeMs = responseTimeMs + (long) (data.remainingSeconds * 1000) - halfRttMs;
 
                     Log.d("PlayIt", "Ads: " + ads
                             + " | Title: " + data.item.title
                             + " | Offset: " + data.offsetSeconds
                             + " | HalfRTT: " + halfRttMs + "ms");
 
+                    updateBroadcastHud(data);
                     playMedia(data.item.url, liveAnchorOffsetMs);
                     scheduleNextSwitch(data.remainingSeconds, halfRttMs);
                     startDriftSync();
