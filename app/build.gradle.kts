@@ -41,13 +41,29 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
 
-    dependencies{
+    dependencies {
+        implementation(libs.activity.ktx)
+        implementation(libs.appcompat)
+        implementation(libs.constraintlayout)
+        implementation(libs.material)
+        testImplementation(libs.junit)
+        androidTestImplementation(libs.espresso.core)
+        androidTestImplementation(libs.ext.junit)
+
         // Video streaming & HTTP range playback
         implementation("androidx.media3:media3-exoplayer:1.11.1")
         implementation("androidx.media3:media3-ui:1.11.1")
 
-// Calling your Spring Boot API & parsing JSON
+        // Calling your Spring Boot API & parsing JSON
         implementation("com.squareup.retrofit2:retrofit:3.0.0")
         implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+
+        // Stateless Google Login (Credential Manager)
+        implementation("androidx.credentials:credentials:1.6.0")
+        implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
+        implementation("com.google.android.libraries.identity.googleid:googleid:1.2.1")
+
+        // On-Demand Movie Playlist
+        implementation("androidx.recyclerview:recyclerview:1.4.0")
     }
 }

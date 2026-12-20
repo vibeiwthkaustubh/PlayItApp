@@ -8,9 +8,9 @@
     android:background="#0A0A0C"
     android:orientation="vertical"
     android:paddingStart="20dp"
-    android:paddingTop="20dp"
+    android:paddingTop="18dp"
     android:paddingEnd="20dp"
-    android:paddingBottom="18dp">
+    android:paddingBottom="16dp">
 
     <!-- Top Broadcast Header -->
     <LinearLayout
@@ -54,54 +54,170 @@
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
+    <!-- Stateless Google Account Strip -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        app:cardBackgroundColor="#141418"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="0dp"
+        app:strokeColor="#27272A"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvAccountTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:text="Guest Session"
+                    android:textColor="#F4F3EE"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAccountSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="Sign in with Google"
+                    android:textColor="#8A8A96"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Sign In With Google Button -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnGoogleSignIn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#F4F3EE"
+                app:cardCornerRadius="50dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.08"
+                    android:paddingStart="14dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="8dp"
+                    android:text="G  SIGN IN"
+                    android:textColor="#0A0A0C"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Sign Out Button (Visible when logged in) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnSignOut"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:visibility="gone"
+                app:cardBackgroundColor="#27272A"
+                app:cardCornerRadius="50dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.08"
+                    android:paddingStart="14dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="8dp"
+                    android:text="SIGN OUT"
+                    android:textColor="#F4F3EE"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
     <!-- Editorial Hero Headline -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="28dp"
+        android:layout_marginTop="20dp"
         android:fontFamily="sans-serif-black"
         android:letterSpacing="-0.03"
         android:lineSpacingMultiplier="0.92"
-        android:text="CHOOSE\nYOUR FEED."
+        android:text="CHOOSE\nYOUR MODE."
         android:textColor="#F4F3EE"
-        android:textSize="40sp" />
+        android:textSize="36sp" />
 
+    <!-- Section Label: Live TV -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="24dp"
-        android:text="Synchronized live cinema. Both feeds stay locked to the exact same broadcast clock."
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="10dp"
+        android:fontFamily="monospace"
+        android:letterSpacing="0.14"
+        android:text="LIVE TV BROADCAST"
         android:textColor="#8A8A96"
-        android:textSize="14sp" />
+        android:textSize="11sp"
+        android:textStyle="bold" />
 
-    <!-- Bento Tile 1: Watch Without Ads (Solid Warm Alabaster) -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardWithoutAds"
+    <!-- Live TV 2-Column Bento Row -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginBottom="14dp"
         android:layout_weight="1"
-        android:clickable="true"
-        android:focusable="true"
-        android:foreground="?attr/selectableItemBackground"
-        app:cardBackgroundColor="#F4F3EE"
-        app:cardCornerRadius="28dp"
-        app:cardElevation="0dp"
-        app:strokeWidth="0dp">
+        android:orientation="horizontal">
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <!-- Live TV Tile 1: Ad-Free (Warm Alabaster) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardWithoutAds"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:padding="24dp">
+            android:layout_marginEnd="7dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardBackgroundColor="#F4F3EE"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
-            <!-- Top Row: Tag + Solid Circular Action Arrow -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="18dp">
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="wrap_content"
@@ -115,87 +231,143 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="monospace"
-                        android:letterSpacing="0.1"
-                        android:paddingStart="12dp"
-                        android:paddingTop="5dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="5dp"
-                        android:text="01 / PURE FEED"
+                        android:letterSpacing="0.08"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                        android:text="01 / PURE"
                         android:textColor="#F4F3EE"
-                        android:textSize="10sp"
+                        android:textSize="9sp"
                         android:textStyle="bold" />
                 </com.google.android.material.card.MaterialCardView>
 
                 <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
                     android:layout_weight="1" />
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:letterSpacing="-0.02"
+                    android:text="Ad-Free"
+                    android:textColor="#0A0A0C"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Continuous live stream."
+                    android:textColor="#4A4A52"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Live TV Tile 2: With Ads (Electric Volt) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardWithAds"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="7dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardBackgroundColor="#D9FF00"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="18dp">
+
                 <com.google.android.material.card.MaterialCardView
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     app:cardBackgroundColor="#0A0A0C"
-                    app:cardCornerRadius="21dp"
+                    app:cardCornerRadius="50dp"
                     app:cardElevation="0dp"
                     app:strokeWidth="0dp">
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:text="→"
-                        android:textColor="#F4F3EE"
-                        android:textSize="18sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.08"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                        android:text="02 / TV"
+                        android:textColor="#D9FF00"
+                        android:textSize="9sp"
                         android:textStyle="bold" />
                 </com.google.android.material.card.MaterialCardView>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:letterSpacing="-0.02"
+                    android:text="With Ads"
+                    android:textColor="#0A0A0C"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Classic ad breaks."
+                    android:textColor="#2A2E00"
+                    android:textSize="12sp" />
             </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
 
-            <!-- Spacer pushes title to bottom-left like a poster -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
+    <!-- Section Label: On-Demand -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:fontFamily="monospace"
+        android:letterSpacing="0.14"
+        android:text="ON-DEMAND CATALOG"
+        android:textColor="#8A8A96"
+        android:textSize="11sp"
+        android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-black"
-                android:letterSpacing="-0.02"
-                android:text="Ad-Free"
-                android:textColor="#0A0A0C"
-                android:textSize="32sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Continuous live movie stream with zero breaks."
-                android:textColor="#4A4A52"
-                android:textSize="14sp" />
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- Bento Tile 2: Watch With Ads (Solid Electric Volt) -->
+    <!-- On-Demand Bento Tile: Choose a Movie -->
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardWithAds"
+        android:id="@+id/cardPlaylist"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clickable="true"
         android:focusable="true"
         android:foreground="?attr/selectableItemBackground"
-        app:cardBackgroundColor="#D9FF00"
-        app:cardCornerRadius="28dp"
+        app:cardBackgroundColor="#16161C"
+        app:cardCornerRadius="26dp"
         app:cardElevation="0dp"
-        app:strokeWidth="0dp">
+        app:strokeColor="#2E2E38"
+        app:strokeWidth="1.5dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:padding="22dp">
 
-            <!-- Top Row: Tag + Solid Circular Action Arrow -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -205,7 +377,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="#0A0A0C"
+                    app:cardBackgroundColor="#FF3B30"
                     app:cardCornerRadius="50dp"
                     app:cardElevation="0dp"
                     app:strokeWidth="0dp">
@@ -219,8 +391,8 @@
                         android:paddingTop="5dp"
                         android:paddingEnd="12dp"
                         android:paddingBottom="5dp"
-                        android:text="02 / CLASSIC TV"
-                        android:textColor="#D9FF00"
+                        android:text="03 / PLAYLIST"
+                        android:textColor="#FFFFFF"
                         android:textSize="10sp"
                         android:textStyle="bold" />
                 </com.google.android.material.card.MaterialCardView>
@@ -231,10 +403,10 @@
                     android:layout_weight="1" />
 
                 <com.google.android.material.card.MaterialCardView
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    app:cardBackgroundColor="#0A0A0C"
-                    app:cardCornerRadius="21dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    app:cardBackgroundColor="#F4F3EE"
+                    app:cardCornerRadius="20dp"
                     app:cardElevation="0dp"
                     app:strokeWidth="0dp">
 
@@ -243,7 +415,7 @@
                         android:layout_height="match_parent"
                         android:gravity="center"
                         android:text="→"
-                        android:textColor="#D9FF00"
+                        android:textColor="#0A0A0C"
                         android:textSize="18sp"
                         android:textStyle="bold" />
                 </com.google.android.material.card.MaterialCardView>
@@ -259,17 +431,17 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-black"
                 android:letterSpacing="-0.02"
-                android:text="With Ads"
-                android:textColor="#0A0A0C"
-                android:textSize="32sp" />
+                android:text="Choose a Movie"
+                android:textColor="#F4F3EE"
+                android:textSize="28sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Full broadcast rhythm with scheduled ad breaks."
-                android:textColor="#2A2E00"
-                android:textSize="14sp" />
+                android:text="Browse the catalog and play from 0:00 with or without ads."
+                android:textColor="#9A9AA6"
+                android:textSize="13sp" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -277,11 +449,11 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="14dp"
         android:fontFamily="monospace"
         android:gravity="center"
         android:letterSpacing="0.14"
-        android:text="SYNC: REALTIME  •  24/7 LOOP"
+        android:text="LIVE SYNC  •  ON-DEMAND CSAI"
         android:textColor="#52525B"
         android:textSize="10sp" />
 

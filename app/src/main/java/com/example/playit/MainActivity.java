@@ -309,8 +309,8 @@ public class MainActivity extends AppCompatActivity {
         handler.postDelayed(syncRunnable, 1000);
     }
 
-    @Override
-    protected void onDestroy() {
+     @Override
+     protected void onDestroy() {
         super.onDestroy();
         handler.removeCallbacksAndMessages(null);
         if (player != null) {
@@ -319,3 +319,5 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 }
+
+
