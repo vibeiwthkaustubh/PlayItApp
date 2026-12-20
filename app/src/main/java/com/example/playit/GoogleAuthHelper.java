@@ -28,7 +28,7 @@ public class GoogleAuthHelper {
     private static final String TAG = "PlayItAuth";
 
     // TODO: Replace with your Google Cloud OAuth 2.0 Web Client ID (NOT the Android Client ID)
-    public static final String WEB_CLIENT_ID = "YOUR_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com";
+    public static final String WEB_CLIENT_ID = "313362684322-sk3okor579cbn8qd2p73t594a5cd9h4u.apps.googleusercontent.com";
 
     public interface AuthCallback {
         void onSuccess(String email, String displayName, String photoUri);
@@ -145,28 +145,37 @@ public class GoogleAuthHelper {
     }
 
     /**
-     * Clears local session and notifies Credential Manager providers.
+     * Clears local session immediately and notifies Credential Manager providers in the background.
      */
     public void signOut(Context context, SignOutCallback callback) {
         sessionManager.clearSession();
 
-        ClearCredentialStateRequest clearRequest = new ClearCredentialStateRequest();
-        credentialManager.clearCredentialStateAsync(
-                clearRequest,
-                new CancellationSignal(),
-                ContextCompat.getMainExecutor(context),
-                new CredentialManagerCallback<Void, ClearCredentialException>() {
-                    @Override
-                    public void onResult(Void result) {
-                        callback.onSignedOut();
-                    }
+        // Update UI and navigate immediately without waiting on Play Services
+        if (callback != null) {
+            callback.onSignedOut();
+        }
 
-                    @Override
-                    public void onError(@NonNull ClearCredentialException e) {
-                        Log.e(TAG, "Clear credential state error: " + e.getMessage());
-                        callback.onSignedOut();
+        try {
+            Context appContext = context.getApplicationContext();
+            ClearCredentialStateRequest clearRequest = new ClearCredentialStateRequest();
+            credentialManager.clearCredentialStateAsync(
+                    clearRequest,
+                    new CancellationSignal(),
+                    ContextCompat.getMainExecutor(appContext),
+                    new CredentialManagerCallback<Void, ClearCredentialException>() {
+                        @Override
+                        public void onResult(Void result) {
+                            Log.d(TAG, "Credential state cleared");
+                        }
+
+                        @Override
+                        public void onError(@NonNull ClearCredentialException e) {
+                            Log.e(TAG, "Clear credential state error: " + e.getMessage());
+                        }
                     }
-                }
-        );
+            );
+        } catch (Exception e) {
+            Log.e(TAG, "Clear credential state failed: " + e.getMessage());
+        }
     }
 }

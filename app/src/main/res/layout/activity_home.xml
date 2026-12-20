@@ -54,11 +54,11 @@
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
-    <!-- Stateless Google Account Strip -->
+    <!-- Stateless Google Account Strip with Circular Avatar -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="14dp"
         app:cardBackgroundColor="#141418"
         app:cardCornerRadius="18dp"
         app:cardElevation="0dp"
@@ -70,10 +70,46 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="14dp"
+            android:paddingStart="10dp"
             android:paddingTop="10dp"
             android:paddingEnd="10dp"
             android:paddingBottom="10dp">
+
+            <!-- Circular Profile Picture / Initial Fallback -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="12dp"
+                app:cardBackgroundColor="#0A0A0C"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#D9FF00"
+                app:strokeWidth="1.5dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <TextView
+                        android:id="@+id/tvAvatarInitial"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:text="G"
+                        android:textColor="#D9FF00"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/ivProfilePic"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Profile picture"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -165,17 +201,35 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Editorial Hero Headline -->
+    <!-- Personalized Hero Headline -->
     <TextView
-        android:layout_width="wrap_content"
+        android:id="@+id/tvHeroGreeting"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="18dp"
+        android:ellipsize="end"
         android:fontFamily="sans-serif-black"
         android:letterSpacing="-0.03"
-        android:lineSpacingMultiplier="0.92"
-        android:text="CHOOSE\nYOUR MODE."
+        android:lineSpacingMultiplier="0.94"
+        android:maxLines="2"
+        android:text="HI GUEST,\nREADY TO WATCH?"
         android:textColor="#F4F3EE"
-        android:textSize="36sp" />
+        android:textSize="32sp" />
+
+    <!-- Interactive Fun Prompt (Tap to cycle vibes) -->
+    <TextView
+        android:id="@+id/tvFunPrompt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="monospace"
+        android:letterSpacing="0.04"
+        android:text="✦ Popcorn ready? Pick your stream below."
+        android:textColor="#D9FF00"
+        android:textSize="11sp"
+        android:textStyle="bold" />
 
     <!-- Section Label: Live TV -->
     <TextView

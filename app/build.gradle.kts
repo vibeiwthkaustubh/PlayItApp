@@ -65,5 +65,7 @@ dependencies {
 
         // On-Demand Movie Playlist
         implementation("androidx.recyclerview:recyclerview:1.4.0")
+        // Load Google profile picture cleanly
+        implementation("com.github.bumptech.glide:glide:5.0.10")
     }
 }
